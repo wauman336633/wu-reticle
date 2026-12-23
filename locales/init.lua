@@ -5,7 +5,10 @@ local FALLBACK_LOCALE = 'en'
 --- 現在の設定言語コードを返す
 --- @return string
 local function getActiveLocale()
-    local lang = (Config and Config.Locale) or GetConvar('qb_locale', 'ja')
+    local oxLang = GetConvar('ox:locale', '')
+    local qbLang = GetConvar('qb_locale', '')
+    local envLang = (oxLang ~= '' and oxLang) or (qbLang ~= '' and qbLang) or 'ja'
+    local lang = (Config and Config.Locale) or envLang
     if Locales[lang] then
         return lang
     end
